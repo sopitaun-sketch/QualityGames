@@ -156,7 +156,6 @@
   <div id="startScreen" class="screen">
     <h2>พร้อมเป็นนักสืบทิชชู่หรือยัง?</h2>
     <p>มี 3 หัวใจ ❤️ แตะผิดหรือหาไม่ทัน = เสีย 1 ดวง<br>ผ่านให้ครบ 10 ด่านเพื่อเป็นนักสืบตาทองตัวจริง!</p>
-    <input type="text" id="playerNameInput" class="name-input" placeholder="กรอกชื่อของคุณก่อนเริ่มเล่น" maxlength="40">
     <div class="start-actions">
       <button class="btn" onclick="startGame()">เริ่มภารกิจสืบสวน ✨</button>
       <div class="link-row">
@@ -252,9 +251,7 @@ function setMood(mood, text){
 const sayIdle = ['ใช้สายตานักสืบส่องดูนะ~', 'ลองส่องดูทุกมุมของภาพ', 'ตาไวๆ เข้าไว้จ้า'];
 
 function startGame(){
-  const nameInput = document.getElementById('playerNameInput');
-  const playerName = (nameInput && nameInput.value.trim()) || 'ผู้เล่นนิรนาม';
-  state = {level:0, score:0, lives:3, correct:0, attempts:0, timerId:null, timeLeft:0, totalTime:0, locked:false, playerName};
+  state = {level:0, score:0, lives:3, correct:0, attempts:0, timerId:null, timeLeft:0, totalTime:0, locked:false};
   document.getElementById('startScreen').classList.add('hidden');
   document.getElementById('endScreen').classList.add('hidden');
   document.getElementById('gameScreen').classList.remove('hidden');
@@ -397,11 +394,9 @@ const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSd27vWf-gLcsNh
 function closeModal(id){ document.getElementById(id).classList.add('hidden'); }
 
 function confirmCompletion(){
-  const name = (state && state.playerName) || 'ผู้เล่นนิรนาม';
   const score = (state && state.score) || 0;
   const url = GOOGLE_FORM_URL
     + '?usp=pp_url'
-    + '&entry.2136630228=' + encodeURIComponent(name)
     + '&entry.83893547=' + encodeURIComponent(score);
   window.open(url, '_blank');
 }
